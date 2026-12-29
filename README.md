@@ -42,19 +42,19 @@ Placed in game with a box creator. Has exports for other scripts.
 
 ## On request
 
-These aren't in this repository. Message me on Discord (`captainironsides`) for any of them.
+Their code isn't in this repository, but each one has a full page here: click its name to see everything it does. Message me on Discord (`captainironsides`) for any of them.
 
 | Script | What it does |
 |---|---|
-| **fister-weather** | Weather by area instead of one sky for the whole map: moving storms, power cuts, black ice, an admin map, and a Weather app for lb-phone, qs-smartphone, 17mov_Phone or any phone |
-| **fister-radio** | A real internet car radio: your own hand-picked stations plus any station by country, shared by everyone in the car |
-| **fister-headunit** | Touchscreen head units fitted to cars: YouTube music and video, autopilot, car controls, timers, mechanics fitting and stereo theft |
-| **fister-firerescue** | An open fire & rescue job: spreading fires, hoses, hydrants, NPC crews, a daily wildfire and an in-game setup panel with a fire map |
-| **fister-handlinglab** | A staff handling editor: plain-words editor, quick tune, telemetry, a test track with leaderboards, plate / model / job fleet tunes, and showroom parts that stay on cars bought from any dealership |
-| **fister-deepwater** | Fishing: read the water, fight each fish by its style, legends, big game, taxidermy, poaching and a fence |
-| **fister-backcountry** | Hunting: licences and tags, wind and scent, a thermal field guide, harvesting, taxidermy, trail cams and legendary animals |
-| **fister-guard** | A staff panel for catching cheats and exploits: item and money trail, copied weapons, combat compared with the city, linked accounts |
-| **fister-director** | A staff trailer maker: 47 ready-made NPC scenes, camera paths, titles, slow motion and a clean feed for recording |
+| [**fister-weather**](scripts/fister-weather.md) | Weather by area instead of one sky for the whole map: moving storms, power cuts, black ice, an admin map, and a Weather app for lb-phone, qs-smartphone, 17mov_Phone or any phone |
+| [**fister-radio**](scripts/fister-radio.md) | A real internet car radio: your own hand-picked stations plus any station by country, shared by everyone in the car |
+| [**fister-headunit**](scripts/fister-headunit.md) | Touchscreen head units fitted to cars: YouTube music and video, autopilot, car controls, timers, mechanics fitting and stereo theft |
+| [**fister-firerescue**](scripts/fister-firerescue.md) | An open fire & rescue job: spreading fires, hoses, hydrants, NPC crews, a daily wildfire and an in-game setup panel with a fire map |
+| [**fister-handlinglab**](scripts/fister-handlinglab.md) | A staff handling editor: plain-words editor, quick tune, telemetry, a test track with leaderboards, plate / model / job fleet tunes, and showroom parts that stay on cars bought from any dealership |
+| [**fister-deepwater**](scripts/fister-deepwater.md) | Fishing: read the water, fight each fish by its style, legends, big game, taxidermy, poaching and a fence |
+| [**fister-backcountry**](scripts/fister-backcountry.md) | Hunting: licences and tags, wind and scent, a thermal field guide, harvesting, taxidermy, trail cams and legendary animals |
+| [**fister-guard**](scripts/fister-guard.md) | A staff panel for catching cheats and exploits: item and money trail, copied weapons, combat compared with the city, linked accounts |
+| [**fister-director**](scripts/fister-director.md) | A staff trailer maker: 47 ready-made NPC scenes, camera paths, titles, slow motion and a clean feed for recording |
 
 ![fister-handlinglab](docs/handlinglab.png)
 

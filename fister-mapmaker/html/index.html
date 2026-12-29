@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; font-family: system-ui, 'Segoe UI', sans-serif; }
+  #bar { position: fixed; right: 24px; bottom: 24px; width: 300px; padding: 14px 16px 16px; display: none;
+    background: rgba(16, 19, 23, .86); color: #E8ECF0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; }
+  #bar .t { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  #bar .s { font-size: 12px; color: #9AA4B1; margin-top: 4px; }
+  #bar .track { height: 4px; background: rgba(255, 255, 255, .1); margin-top: 10px; border-radius: 2px; overflow: hidden; }
+  #bar .fill { height: 100%; width: 0; background: #E8ECF0; transition: width .3s; }
+</style>
+</head>
+<body>
+<div id="bar"><div class="t" id="bt">Building the map</div><div class="s" id="bs">Starting</div><div class="track"><div class="fill" id="bf"></div></div></div>
+<script src="build.js"></script>
+<script>
+// fister-mapmaker: trims each screenshot to its middle and shrinks it before it is sent to the server,
+// and builds the map tiles from the photos.
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'fister-mapmaker';
+const post = (name, data) => fetch(`https://${RES}/${name}`, { method: 'POST', body: JSON.stringify(data || {}) }).then(r => r.json()).catch(() => ({}));
+
+function shrink(m) {
+  const img = new Image();
+  img.onload = () => {
+    const cw = Math.round(img.width * m.cropX), ch = Math.round(img.height * m.cropY);
+    const sx = Math.round((img.width - cw) / 2), sy = Math.round((img.height - ch) / 2);
+    const ow = Math.min(m.width, cw), oh = Math.round(ch * (ow / cw));
+    const c = document.createElement('canvas'); c.width = ow; c.height = oh;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+    g.drawImage(img, sx, sy, cw, ch, 0, 0, ow, oh);
+    // share of black: the game sometimes captures before it has finished drawing
+    const px = g.getImageData(0, 0, ow, oh).data;
+    let dark = 0, n = 0;
+    for (let i = 0; i < px.length; i += 16) { n++; if (px[i] + px[i + 1] + px[i + 2] < 36) dark++; }
+    const data = c.toDataURL('image/jpeg', m.quality);
+    post('shrunk', { id: m.id, data, w: ow, h: oh, srcW: img.width, srcH: img.height, dark: dark / n });
+  };
+  img.onerror = () => post('shrunk', { id: m.id, error: 'bad image' });
+  img.src = m.data;
+}
+
+async function build(m) {
+  const bar = document.getElementById('bar'), bs = document.getElementById('bs'), bf = document.getElementById('bf');
+  bar.style.display = 'block';
+  document.getElementById('bt').textContent = `Building the ${m.area} map`;
+  try {
+    const meta = JSON.parse(m.meta), opts = JSON.parse(m.opts || '{}');
+    const b64 = async blob => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); };
+    const res = await MapBuild.run({
+      meta, grade: opts.grade || null, sea: opts.sea, quality: opts.quality,
+      getPhoto: async key => {
+        const r = await post('photo', { key });
+        if (!r.ok) throw new Error('photo ' + key + ' could not be loaded');
+        const bytes = Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0));
+        return createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }));
+      },
+      putTile: async (z, x, y, blob) => {
+        const r = await post('tile', { name: `${z}_${x}_${y}`, data: await b64(blob) });
+        if (!r.ok) throw new Error('the tiles could not be sent');
+      },
+      progress: (done, total) => {
+        bf.style.width = (done / total * 100).toFixed(1) + '%';
+        bs.textContent = `${done} of ${total} tiles`;
+        if (done % 50 === 0 || done === total) post('buildProgress', { done, total });
+      },
+    });
+    bs.textContent = `Done: ${res.tiles} tiles. Saving them on the server.`;
+    post('buildEnd', { ok: true });
+  } catch (e) {
+    bs.textContent = 'Stopped: ' + (e && e.message || e);
+    post('buildEnd', { ok: false, msg: String(e && e.message || e) });
+  }
+  setTimeout(() => { bar.style.display = 'none'; }, 8000);
+}
+
+window.addEventListener('message', (ev) => {
+  const m = ev.data || {};
+  if (m.action === 'shrink') shrink(m);
+  else if (m.action === 'build') build(m);
+});
+</script>
+</body></html>

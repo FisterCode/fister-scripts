@@ -1,0 +1,18 @@
+/* fister-access shared styles. Applied through classes that a11y.js puts on <html>. */
+
+/* Text size: the whole app is drawn bigger. Pages with their own scaling can use var(--a11y-scale) instead
+   and add class "a11y-own-size" to <html> to switch this off. */
+html.a11y-size1:not(.a11y-own-size) body{zoom:1.12}
+html.a11y-size2:not(.a11y-own-size) body{zoom:1.25}
+
+/* Dyslexia-friendly font: everything except icon fonts */
+html.a11y-dys body,
+html.a11y-dys body *:not(i):not(svg):not(svg *):not([class*="fa-"]):not([class^="fa"]):not(.material-icons):not(.material-symbols-outlined):not([class*="icon"]){
+  font-family:Verdana,'Trebuchet MS',Tahoma,sans-serif!important;letter-spacing:.02em;word-spacing:.06em}
+
+/* High contrast + colour-blind colours (filters stack) */
+html.a11y-hc body{filter:contrast(1.3) saturate(1.15)}
+html.a11y-cb1 body{filter:url(#a11y-cb1)}
+html.a11y-cb2 body{filter:url(#a11y-cb2)}
+html.a11y-hc.a11y-cb1 body{filter:url(#a11y-cb1) contrast(1.3)}
+html.a11y-hc.a11y-cb2 body{filter:url(#a11y-cb2) contrast(1.3)}

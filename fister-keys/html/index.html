@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fister-keys</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- /keys menu -->
+<div id="app">
+  <div class="board">
+    <i class="screw" style="left:10px;top:10px"></i><i class="screw" style="right:10px;top:10px"></i>
+    <i class="screw" style="left:10px;bottom:10px"></i><i class="screw" style="right:10px;bottom:10px"></i>
+    <div class="head">
+      <div>
+        <div class="badge" id="u-badge">MY CITY &middot; /KEYS</div>
+        <div class="title" id="u-title">MY KEYS</div>
+        <div class="sub" id="u-sub">Every server key in one place. Lit keys are in use. Red keys do two jobs at once.</div>
+      </div>
+      <div class="lamps">
+        <div class="lamp ok"><i></i><span id="n-ok">0 set</span></div>
+        <div class="lamp bad"><i></i><span id="n-bad">0 clashes</span></div>
+        <div class="lamp warn"><i></i><span id="n-warn">0 not set</span></div>
+      </div>
+    </div>
+    <div class="kb" id="kb"></div>
+    <div class="lower">
+      <div class="tabs" id="tabs"></div>
+      <div>
+        <div class="search"><span>&#8981;</span><input id="search" type="text" spellcheck="false" placeholder="Search a key or action... e.g. radio, seatbelt, B"></div>
+        <div class="paper" id="list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="legend"><span class="cap">&uarr;&darr;</span><span id="u-move">Move</span> <span class="cap">ENTER</span><span id="u-change">Change</span> <span class="cap">/</span><span id="u-searchkey">Search</span> <span class="cap">ESC</span><span id="u-close">Close</span></div>
+</div>
+
+<!-- change helper (shown over GTA's key settings) -->
+<div id="helper">
+  <div class="clamp"></div>
+  <div class="clipboard"><div class="note">
+    <h2><small id="u-changing">CHANGING A KEY</small><span id="h-title">-</span></h2>
+    <div class="now" id="h-now"></div>
+    <div class="warnbox" id="h-warn"><b id="u-twojobs">Two jobs, one key.</b> <span id="u-twojobstxt">Pick a new key so they don't fire together.</span></div>
+    <ol>
+      <li class="done" id="u-step1"></li>
+      <li id="u-step2"></li>
+      <li id="u-step3"></li>
+      <li id="u-step4"></li>
+    </ol>
+    <div class="watch"><i class="led"></i><div><span id="h-status">Watching for your new key...</span><small><span id="u-free">Free keys you could use:</span> <span id="h-free"></span></small></div></div>
+    <div class="tip" id="u-tip">Tip: pick a key your thumb or little finger can reach while you drive.</div>
+  </div></div>
+</div>
+
+<!-- result toast -->
+<div id="toast"><span class="cap dark" id="t-key">-</span><div><b id="t-title"></b><span id="t-text"></span></div></div>
+
+<!-- first join note -->
+<div id="first"><h3 id="u-yourkeys">Your keys</h3><div id="f-text"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 > **Available on request.** This page describes the script; its code isn't in this repository. To get it, message me on Discord: `captainironsides`.
 
-A handling editor for staff, built to be used in game while you drive.
+A handling editor for staff, built to be used in game while you drive. Heavily inspired by JG Scripts.
 
 - **Editor**: every useful handling value in plain words. It says what each one does, what raising or lowering it feels like, and the usual range. Values that change the car straight away do so as you drag.
 - **Quick tune**: seven sliders (acceleration, top speed, grip, braking, balance, ride height, weight) and presets (street, pursuit, drag, drift, off-road).

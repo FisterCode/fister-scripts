@@ -25,6 +25,8 @@ A menu (`/access`) for deaf and hard of hearing players, colour-blind players, p
 
 `/mapmaker island` flies a camera over your server and photographs it from above. `/mapmaker build island` then stitches the photos into map tiles. The tiles show **your** server, MLOs and map edits included, and use the common GTA tile maths, so other map scripts can use them too. fister-map ships a ready-made set to start with.
 
+![The map building up, then zooming into the city](docs/mapmaker.gif)
+
 ![The whole island](docs/map-island.jpg)
 ![The city, closest zoom](docs/map-city.jpg)
 

@@ -19,7 +19,7 @@ A menu (`/access`) for deaf and hard of hearing players, colour-blind players, p
 - flash and shake protection;
 - tap to sprint and auto-walk.
 
-![The accessibility menu](docs/access-menu.png)
+![The accessibility menu in use](docs/access.gif)
 
 ### [fister-mapmaker](fister-mapmaker) + [fister-map](fister-map): your own satellite map
 
